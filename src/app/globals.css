@@ -1,26 +1,302 @@
 @import "tailwindcss";
+@import "../styles/themes.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-purple: #6813DE;
+  --light-purple: #D4B4FF;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #111111;
+  --muted: #666666;
+  --accent: #6813DE;
+  --accent-light: #D4B4FF;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary-purple);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
+
+/* Futuristic animations */
+@keyframes glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px var(--primary-purple), 0 0 40px var(--primary-purple), 0 0 60px var(--primary-purple);
+  }
+  50% { 
+    box-shadow: 0 0 30px var(--light-purple), 0 0 60px var(--light-purple), 0 0 90px var(--light-purple);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes slideIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Utility classes */
+.glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.slide-in {
+  animation: slideIn 0.6s ease-out;
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out;
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, var(--light-purple), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient backgrounds */
+.gradient-bg {
+  background: linear-gradient(135deg, var(--background) 0%, #1a0a2e 50%, var(--background) 100%);
+}
+
+.purple-gradient {
+  background: linear-gradient(135deg, var(--primary-purple) 0%, var(--light-purple) 100%);
+}
+
+.purple-gradient-reverse {
+  background: linear-gradient(135deg, var(--light-purple) 0%, var(--primary-purple) 100%);
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(104, 19, 222, 0.3);
+}
+
+.hover-glow {
+  transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px var(--primary-purple);
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-purple) 0%, var(--light-purple) 100%);
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  opacity: 0.6;
+}
+
+.btn-primary:hover {
+  opacity: 1;
+}
+
+/* Light theme button styling */
+.light .btn-primary {
+  background: linear-gradient(135deg, #5b21b6 0%, #8b5cf6 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(91, 33, 182, 0.3);
+  border: 2px solid #4c1d95;
+  opacity: 0.6;
+}
+
+.light .btn-primary:hover {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+  box-shadow: 0 6px 20px rgba(91, 33, 182, 0.4);
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+/* Light theme admin button styling */
+.light .bg-gray-600 {
+  background-color: #374151 !important;
+  border-color: #1f2937 !important;
+}
+
+.light .hover\:bg-gray-700:hover {
+  background-color: #1f2937 !important;
+}
+
+/* Light theme level selection button styling */
+.light .bg-gradient-to-r {
+  background: linear-gradient(to right, #5b21b6, #8b5cf6) !important;
+  border: 2px solid #4c1d95 !important;
+  box-shadow: 0 4px 15px rgba(91, 33, 182, 0.3) !important;
+}
+
+.light .bg-gradient-to-r:hover {
+  background: linear-gradient(to right, #4c1d95, #7c3aed) !important;
+  box-shadow: 0 6px 20px rgba(91, 33, 182, 0.4) !important;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(104, 19, 222, 0.4);
+}
+
+/* Card styles */
+.card-futuristic {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 180, 255, 0.2);
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-futuristic:hover {
+  border-color: var(--primary-purple);
+  box-shadow: 0 20px 40px rgba(104, 19, 222, 0.1);
+  transform: translateY(-5px);
+}
+
+/* Text effects */
+.text-glow {
+  text-shadow: 0 0 20px var(--primary-purple);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary-purple) 0%, var(--light-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Dropdown/Select styling */
+select {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+select option {
+  background-color: #1a1a1a !important;
+  color: white !important;
+  padding: 8px 12px !important;
+}
+
+select:focus {
+  outline: none !important;
+  border-color: var(--primary-purple) !important;
+  box-shadow: 0 0 0 2px rgba(104, 19, 222, 0.3) !important;
+}
+
+/* Light theme select styling */
+.light select {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+  color: #1a1a1a !important;
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
+}
+
+.light select option {
+  background-color: #ffffff !important;
+  color: #1a1a1a !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-purple);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--light-purple);
+}
+
